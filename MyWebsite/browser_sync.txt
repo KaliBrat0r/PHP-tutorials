@@ -1,0 +1,1 @@
+npx.cmd browser-sync start --proxy "http://localhost/MyWebsite/" --files "**/*.php,**/*.css,**/*.js,**/*.html"

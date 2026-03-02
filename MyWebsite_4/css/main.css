@@ -1,0 +1,112 @@
+/* 1) Body: középre igazítás */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1220;
+  color: #e9ecf1;
+  margin: 0;
+}
+
+/* 2) Form: fix rács, nem engedi szétcsúszni */
+form {
+  width: min(520px, 100%); /* Mobilbarát fix szélesség */
+  display: grid;
+  grid-template-columns: 1fr 92px 1fr; /* Bal - Közép - Jobb */
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #171a2b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+/* 3) Közös input stílus - ITT VOLT A HIBA: kell a width: 100% */
+input[type="number"],
+select {
+  width: 100%; /* Ez a kulcs, hogy ne lógjon ki! */
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: inherit;
+  font-size: 18px;
+  outline: none;
+  box-sizing: border-box; /* Padding nem növeli a méretet */
+}
+
+/* Input specifikus */
+input[type="number"] {
+  background: rgba(255,255,255,0.04);
+  padding: 0 14px;
+}
+
+/* 4) Select: SÖTÉTEBB HÁTTÉR (#1e2235) + nyíl eltüntetése */
+select {
+  background-color: #1e2235; /* <--- A kért színváltoztatás */
+  padding: 0;
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+/* Opcionális: hoverre kicsit világosodik */
+select:hover {
+  background-color: #252a41;
+}
+
+/* 5) Gomb */
+button {
+  grid-column: 1 / -1;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(180deg, #4d7cff, #3459ff);
+  color: white;
+  box-shadow: 0 6px 14px rgba(52, 89, 255, 0.25);
+  transition: transform 0.06s ease;
+  width: 100%; /* Biztos, ami biztos */
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* 6) Eredmény */
+.calc-result,
+.calc-error {
+  width: min(520px, 100%);
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+/* Mobil nézet */
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  select { width: 100%; }
+}
+
+/* Spinnerek elrejtése */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
